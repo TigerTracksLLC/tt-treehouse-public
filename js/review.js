@@ -67,7 +67,7 @@ function uniquePeople() {
   return [...by.values()];
 }
 
-const PARTY = { oct17: 'Oct 17', earlier: 'an earlier one' };
+const PARTY = { dec4: 'Dec 4', oct17: 'Oct 17', earlier: 'an earlier one' };
 const SHARE = { names: 'yes, first names', anonymous: 'yes, no names', private: 'no, private' };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const sz = (b) => (b >= 1e9 ? (b / 1e9).toFixed(1) + ' GB' : b >= 1e6 ? Math.round(b / 1e6) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB');

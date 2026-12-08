@@ -141,7 +141,7 @@ module.exports = async function handler(req, res) {
       const crush = clean(body.crush, 400);
       const mode = body.mode === 'open' ? 'open' : 'specific';
       if (!first || !ig || body.consent !== true) return res.status(400).json({ error: 'Missing details' });
-      const party = ['oct17', 'earlier'].includes(body.party) ? body.party : '';
+      const party = ['dec4', 'oct17', 'earlier'].includes(body.party) ? body.party : '';
       const record = { first, instagram: '@' + ig, mode, interest, party, crush, at: new Date().toISOString() };
       await put(`${CONNECT_PREFIX}${ig.toLowerCase()}.json`, JSON.stringify(record), {
         access: 'public', contentType: 'application/json', addRandomSuffix: true,
