@@ -37,7 +37,7 @@ goes out to the list. The `#events` background carousel uses photos from the
 December 2025 party, not venue photos, so swap them if a venue shoot arrives.
 The nav link keeps the wording "get on the list" when an event is live.
 
-Last event: Friday 4 December 2026, Chelsea, "A Very Sexy Christmas". Its section is `#christmas-dec-2026` (first in past events), 19 photos in `img/gallery/christmas-dec-2026/` (dec4-02, the solo shot of Eliz, removed at her request 14 December 2026), full gallery button to the BFA share link https://bfa.com/events/57119/share/4f17dafcd33f86, credit line "Photos: Matteo Prandoni/BFA.com" (the credit BFA asked for, 9 Dec 2026). Added 14 December 2026.
+Last event: Friday 4 December 2026, Chelsea, "A Very Sexy Christmas". Its section is `#christmas-dec-2026` (first in past events), 27 photos in `img/gallery/christmas-dec-2026/` (dec4-21 to dec4-28 added and spread through the gallery 14 December 2026) (dec4-02, the solo shot of Eliz, removed at her request 14 December 2026), full gallery button to the BFA share link https://bfa.com/events/57119/share/4f17dafcd33f86, credit line "Photos: Matteo Prandoni/BFA.com" (the credit BFA asked for, 9 Dec 2026). Added 14 December 2026.
 
 Before that: Saturday 17 October 2026, Tribeca Rooftop. 415 tickets sold from
 797 invite requests. Its section is `#tribeca-oct-2026`
