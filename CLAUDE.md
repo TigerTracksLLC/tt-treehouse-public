@@ -30,12 +30,14 @@ copy.
 - If `iso` is in the past, the countdown and `#events` hide themselves. A stale
   countdown should never ship again. Do not add a second hardcoded date anywhere.
 
-The December party is announced (`announced: true`): Friday 4 December 2026,
-Chelsea, 9pm, "A Very Sexy Christmas". Eliz confirmed the date, area and start
-time on 11 November 2026. The street address is not public; the site says it
-goes out to the list. The `#events` background carousel uses photos from the
-December 2025 party, not venue photos, so swap them if a venue shoot arrives.
-The nav link keeps the wording "get on the list" when an event is live.
+No next event is announced (`announced: false`) as of 14 December 2026: Eliz
+said the next date is TBD with no link. Every ticket and invite button is
+static HTML pointing at `#join` ("get on the list" in the nav and hero,
+"request an invite" in the list section), the hero label reads "next event ·
+date coming soon" and the join heading reads "Next date coming soon." When
+the next party is announced: fill `TH_NEXT_EVENT`, set `rsvp`, flip
+`announced`, and change the join heading back. The `#events` background
+carousel uses December 2025 photos; swap them for the new venue.
 
 Last event: Friday 4 December 2026, Chelsea, "A Very Sexy Christmas". Its section is `#christmas-dec-2026` (first in past events), 27 photos in `img/gallery/christmas-dec-2026/` (dec4-21 to dec4-28 added and spread through the gallery 14 December 2026) (dec4-02, the solo shot of Eliz, removed at her request 14 December 2026), full gallery button to the BFA share link https://bfa.com/events/57119/share/4f17dafcd33f86, credit line "Photos: Matteo Prandoni/BFA.com" (the credit BFA asked for, 9 Dec 2026). Added 14 December 2026.
 
