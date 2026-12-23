@@ -5,16 +5,8 @@
 <!-- treehouse build v5 · 11 Sep 2026 · partiful + saturday + QA + no em dashes -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- ANALYTICS — Google Analytics 4 -->
-  <!-- TODO: Replace G-WD595DSJ3K with your actual GA4 Measurement ID -->
-  <!-- Get your ID at: https://analytics.google.com → Admin → Data Streams → Web → Measurement ID -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WD595DSJ3K"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-WD595DSJ3K');
-  </script>
+  <!-- ANALYTICS: Google Analytics, events and visitor source all live in js/track.js -->
+  <script defer src="/js/track.js?v=2026-12-23"></script>
 
   <!-- ANALYTICS — Vercel Analytics (free, zero-config, works automatically on Vercel hosting) -->
   <script defer src="/_vercel/insights/script.js"></script>
@@ -845,6 +837,7 @@
     <!-- EXPANSION FIX #6 — sponsorship inquiries link in footer -->
     <a href="/sponsor.html#sp-contact">sponsorship inquiries</a>
     <a href="/drop">share your content</a>
+    <a href="/privacy">privacy</a>
   </nav>
   <div class="foot-btm">
     <p class="foot-copy">&copy; 2026 treehouse. events &middot; new york city</p>
@@ -993,10 +986,11 @@ document.querySelectorAll('img').forEach(function(img){
     fetch(form.action,{
       method:'POST',
       headers:{'Accept':'application/json','Content-Type':'application/json'},
-      body:JSON.stringify({email:val,_subject:'New treehouse. invite request'})
+      body:JSON.stringify(Object.assign({email:val,_subject:'New treehouse. invite request'},window.thTrack?thTrack.source():{}))
     }).then(function(r){
       if(r.ok){
         ok.textContent="you're on the list.";
+        if(window.thTrack) thTrack.event('sign_up',{method:'waitlist'});
         ok.classList.add('show');
         email.value='';
         setTimeout(function(){ ok.classList.remove('show'); },6000);
@@ -1362,69 +1356,6 @@ if (backdrop) {
     });
   });
 })();
-</script>
-
-<!-- ANALYTICS — GA4 Event Tracking -->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-
-  // ANALYTICS, Track all invite and ticket button clicks (primary conversion)
-  document.querySelectorAll('.js-rsvp').forEach(function(link) {
-    link.addEventListener('click', function() {
-      if (typeof gtag !== 'undefined') {
-        gtag('event', 'click_request_invite', {
-          'event_category': 'conversion',
-          'event_label': this.textContent.trim(),
-          'page': window.location.pathname
-        });
-      }
-    });
-  });
-
-  // ANALYTICS, Track email link clicks
-  document.querySelectorAll('a[href*="mailto:"]').forEach(function(link) {
-    link.addEventListener('click', function() {
-      if (typeof gtag !== 'undefined') {
-        gtag('event', 'click_email', {
-          'event_category': 'contact',
-          'event_label': this.href
-        });
-      }
-    });
-  });
-
-  // ANALYTICS, Track form submissions (waitlist signup)
-  document.querySelectorAll('form').forEach(function(form) {
-    form.addEventListener('submit', function() {
-      if (typeof gtag !== 'undefined') {
-        gtag('event', 'form_submit', {
-          'event_category': 'conversion',
-          'event_label': 'waitlist_signup'
-        });
-      }
-    });
-  });
-
-  // ANALYTICS, Track gallery section scroll depth
-  if ('IntersectionObserver' in window) {
-    var gallerySections = document.querySelectorAll('[class*="ev-section"]');
-    var galleryObserver = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          if (typeof gtag !== 'undefined') {
-            gtag('event', 'view_gallery', {
-              'event_category': 'engagement',
-              'event_label': entry.target.id || entry.target.getAttribute('aria-label') || 'gallery_section'
-            });
-          }
-          galleryObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.3 });
-    gallerySections.forEach(function(section) { galleryObserver.observe(section); });
-  }
-
-});
 </script>
 
 </body>

@@ -96,6 +96,17 @@ under Met here). To publish one, confirm with the people in it, respect their
 "can we share" answer, then add it to `TH_COUPLES` in `js/couples.js`. The
 story cards stay hidden while that list is empty.
 
+## Visitor tracking (js/track.js)
+
+Google Analytics, click and scroll events, and the "how they found us" fields on
+the waitlist and sponsor forms all live in `js/track.js`. Do not add inline
+gtag snippets to pages. Two rules:
+
+- `/connections` does not load it, on purpose. That page collects who guests are
+  attracted to. Keep Google, ad pixels and session recording off it.
+- `privacy.html` describes what is collected. Change the tracking and that page
+  together.
+
 ## Sponsorship packages (keep these in sync)
 
 Presenting $15,000 (one per event) / Featured $7,500 (two) / Community $5,000.

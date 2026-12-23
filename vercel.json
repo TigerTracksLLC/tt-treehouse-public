@@ -40,6 +40,13 @@
       }
     },
     {
+      "src": "/privacy/?",
+      "dest": "/privacy.html",
+      "headers": {
+        "Cache-Control": "public, max-age=0, must-revalidate"
+      }
+    },
+    {
       "src": "/reel/?",
       "dest": "/reel.html",
       "headers": {
