@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>privacy | treehouse.</title>
+  <meta name="description" content="What treehouse. collects when you visit the site, and how to turn it off.">
+  <meta name="theme-color" content="#0d1c0a">
+  <link rel="canonical" href="https://treehouseevents.cliffeliz.ai/privacy">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script defer src="/js/track.js?v=2026-12-23"></script>
+  <link rel="stylesheet" href="/drop-page.css?v=2026-10-20b">
+  <style>
+    .pv { max-width: 42rem; margin: 0 auto; padding: 2rem var(--gut) 4rem; }
+    .pv .home { display: inline-block; margin-bottom: 3rem; }
+    .pv .home img { height: 64px; width: auto; filter: brightness(0) invert(1); }
+    .pv h1 { font: 400 clamp(3.5rem, 12vw, 6rem)/.95 var(--ff-d); margin: 0 0 1rem; }
+    .pv h2 { font: 400 1.9rem/1.1 var(--ff-d); letter-spacing: .02em; margin: 2.6rem 0 .6rem; }
+    .pv p, .pv li { color: var(--cream-80); }
+    .pv ul { padding-left: 1.2rem; }
+    .pv li { margin-bottom: .5rem; }
+    .pv button { background: none; color: var(--cream); border: 1px solid var(--cream-60); border-radius: 999px; padding: .75rem 1.5rem; margin-top: .4rem; }
+    .pv button:hover { background: var(--cream); color: var(--green-ink); }
+  </style>
+</head>
+<body class="dp">
+<main class="pv">
+  <a class="home" href="/" aria-label="treehouse. home"><img src="/img/logo.png" alt="treehouse."></a>
+  <h1>Privacy</h1>
+  <p>What Treehouse Events LLC collects on this site, and how to turn it off. Last updated December 23, 2026.</p>
+
+  <h2>When you visit</h2>
+  <ul>
+    <li>Pages you view, what you click, how far you scroll and how long you stay.</li>
+    <li>Your device and browser type, and your approximate location (city or region, not your address).</li>
+    <li>The site or link that brought you here, and how many times you have visited.</li>
+  </ul>
+  <p>We use Google Analytics, which sets cookies, and Vercel Analytics, which does not. We also save how you first found us in your browser.</p>
+
+  <h2>When you send us something</h2>
+  <ul>
+    <li>The list: your email address.</li>
+    <li>Sponsor inquiries: your name, brand, email and message.</li>
+    <li>Photos and videos: the files, and your Instagram handle if you add it.</li>
+    <li>Missed connections and stories: what you write on the card. This goes to the treehouse. team only. We keep Google Analytics off that page.</li>
+  </ul>
+  <p>When you join the list or send a sponsor inquiry, we also receive how you found us, your visit count and your device type with it.</p>
+
+  <h2>What we use it for</h2>
+  <p>To send invites, answer you, make introductions you ask for, and see which posts and links bring people to the parties.</p>
+  <p>Google, Vercel, Formspree and Resend process this information to run the site, its forms and its email.</p>
+
+  <h2>Turn tracking off</h2>
+  <p id="pvState">This stops Google Analytics and the visit history in this browser. We also honor the Global Privacy Control setting.</p>
+  <button type="button" id="pvToggle" hidden>turn tracking off</button>
+
+  <h2>See it or delete it</h2>
+  <p>Email <a href="mailto:treehouse@tigertracks.ai">treehouse@tigertracks.ai</a> to get a copy of what we have about you or have it deleted.</p>
+</main>
+<footer class="foot">
+  <p>new york city · <a href="https://instagram.com/treehouseevents.nyc">@treehouseevents.nyc</a></p>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var b = document.getElementById('pvToggle'), s = document.getElementById('pvState');
+  if (!window.thTrack) return;
+  if (thTrack.optedOut()) { s.textContent = 'Tracking is off in this browser.'; b.textContent = 'turn tracking back on'; }
+  else if (thTrack.isOff()) { s.textContent = 'Your browser sends the Global Privacy Control signal, so tracking is already off.'; return; }
+  b.hidden = false;
+  b.addEventListener('click', function () { thTrack.setOptOut(!thTrack.optedOut()); });
+});
+</script>
+</body>
+</html>

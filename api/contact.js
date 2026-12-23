@@ -26,7 +26,7 @@ module.exports = async function handler(req, res) {
   }
 
   // Parse body
-  let name, brand, email, tier, message;
+  let name, brand, email, tier, message, visitor;
   try {
     const body = req.body || {};
     name    = String(body.name    || '').trim().slice(0, 200);
@@ -34,6 +34,7 @@ module.exports = async function handler(req, res) {
     email   = String(body.email   || '').trim().slice(0, 200);
     tier    = String(body.tier    || '').trim().slice(0, 100);
     message = String(body.message || '').trim().slice(0, 2000);
+    visitor = body.visitor && typeof body.visitor === 'object' ? body.visitor : {}; // from js/track.js
   } catch (err) {
     return res.status(400).json({ error: 'Invalid request body' });
   }
@@ -65,6 +66,14 @@ module.exports = async function handler(req, res) {
       .replace(/'/g, '&#39;');
   }
 
+  // How they found us, when js/track.js sent it
+  const visitorHtml = [
+    ['First found us', visitor.first_found_us],
+    ['This visit', visitor.this_visit],
+    ['Visit number', visitor.visit_number],
+    ['Device', visitor.device],
+  ].filter(([, v]) => v).map(([k, v]) => `${k}: ${escapeHtml(String(v).slice(0, 600))}`).join('<br>');
+
   // Build email HTML
   const html = `
     <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:32px;background:#f9f9f7;border-radius:8px;">
@@ -92,6 +101,7 @@ module.exports = async function handler(req, res) {
           <td style="padding:10px 0;color:#1a1a1a;font-size:14px;line-height:1.6;">${escapeHtml(message).replace(/\n/g, '<br>')}</td>
         </tr>` : ''}
       </table>
+      ${visitorHtml ? `<p style="margin-top:24px;font-size:13px;line-height:1.7;color:#666;">${visitorHtml}</p>` : ''}
       <p style="margin-top:32px;font-size:12px;color:#999;">Sent via treehouseevents.cliffeliz.ai/sponsor.html</p>
     </div>
   `;

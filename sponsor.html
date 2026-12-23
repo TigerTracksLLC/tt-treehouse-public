@@ -5,16 +5,8 @@
 <!-- treehouse build v5 · 11 Sep 2026 · partiful + saturday + QA + no em dashes -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- ANALYTICS — Google Analytics 4 -->
-  <!-- TODO: Replace G-WD595DSJ3K with your actual GA4 Measurement ID -->
-  <!-- Get your ID at: https://analytics.google.com → Admin → Data Streams → Web → Measurement ID -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WD595DSJ3K"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-WD595DSJ3K');
-  </script>
+  <!-- ANALYTICS: Google Analytics, events and visitor source all live in js/track.js -->
+  <script defer src="/js/track.js?v=2026-12-23"></script>
 
   <!-- ANALYTICS — Vercel Analytics (free, zero-config, works automatically on Vercel hosting) -->
   <script defer src="/_vercel/insights/script.js"></script>
@@ -432,6 +424,7 @@
     </a>
     <a href="mailto:treehouse@tigertracks.ai">treehouse@tigertracks.ai</a>
     <a href="/sponsor.html#sp-contact">sponsorship inquiries</a>
+    <a href="/privacy">privacy</a>
   </nav>
   <div class="foot-btm">
     <p class="foot-copy">&copy; 2026 treehouse. events &middot; new york city</p>
@@ -528,6 +521,7 @@
       var formData = new FormData(form);
       var payload = {};
       formData.forEach(function(v, k){ payload[k] = v; });
+      if(window.thTrack) payload.visitor = thTrack.source();
       fetch(form.action, {
         method: 'POST',
         body: JSON.stringify(payload),
@@ -536,6 +530,7 @@
         if(res.ok){
           form.style.display = 'none';
           successMsg.classList.add('show');
+          if(window.thTrack) thTrack.event('generate_lead', { package: payload.tier || 'not specified' });
         } else {
           if(btn){ btn.textContent = 'send inquiry →'; btn.disabled = false; }
           alert('Something went wrong. Please email us directly at treehouse@tigertracks.ai');
@@ -547,107 +542,6 @@
     });
    }
 })();
-</script>
-
-<!-- ANALYTICS — GA4 Event Tracking -->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-
-  // ANALYTICS, Track waitlist link clicks (nav + mobile nav)
-  document.querySelectorAll('a[href="https://partiful.com/e/Ncw7yzgKZA7F48l3bpX5"]').forEach(function(link) {
-    link.addEventListener('click', function() {
-      if (typeof gtag !== 'undefined') {
-        gtag('event', 'click_request_invite', {
-          'event_category': 'conversion',
-          'event_label': this.textContent.trim(),
-          'page': 'sponsor'
-        });
-      }
-    });
-  });
-
-  // ANALYTICS, Track sponsor tier inquire button clicks (Community / Featured / Presenting)
-  document.querySelectorAll('.sp-tier-cta').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      if (typeof gtag !== 'undefined') {
-        gtag('event', 'click_sponsor_inquire', {
-          'event_category': 'sponsor_conversion',
-          'event_label': this.textContent.trim()
-        });
-      }
-    });
-  });
-
-  // ANALYTICS, Track "explore partnerships" button click
-  document.querySelectorAll('.btn-full').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      if (typeof gtag !== 'undefined') {
-        gtag('event', 'click_explore_partnerships', {
-          'event_category': 'sponsor_interest',
-          'event_label': this.textContent.trim()
-        });
-      }
-    });
-  });
-
-  // ANALYTICS, Track email link clicks
-  document.querySelectorAll('a[href*="mailto:"]').forEach(function(link) {
-    link.addEventListener('click', function() {
-      if (typeof gtag !== 'undefined') {
-        gtag('event', 'click_email', {
-          'event_category': 'contact',
-          'event_label': this.href
-        });
-      }
-    });
-  });
-
-  // ANALYTICS, Track deck/Canva link clicks
-  document.querySelectorAll('a[href*="canva"], a[href*="deck"]').forEach(function(link) {
-    link.addEventListener('click', function() {
-      if (typeof gtag !== 'undefined') {
-        gtag('event', 'click_view_deck', {
-          'event_category': 'sponsor_conversion',
-          'event_label': this.href
-        });
-      }
-    });
-  });
-
-  // ANALYTICS, Track sponsor inquiry form submissions
-  document.querySelectorAll('form').forEach(function(form) {
-    form.addEventListener('submit', function() {
-      if (typeof gtag !== 'undefined') {
-        gtag('event', 'form_submit', {
-          'event_category': 'conversion',
-          'event_label': 'sponsor_inquiry'
-        });
-      }
-    });
-  });
-
-  // ANALYTICS, Track scroll depth into sponsor packages section
-  if ('IntersectionObserver' in window) {
-    var packageSection = document.querySelector('#sp-packages');
-    if (packageSection) {
-      var pkgObserver = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-          if (entry.isIntersecting) {
-            if (typeof gtag !== 'undefined') {
-              gtag('event', 'view_packages', {
-                'event_category': 'engagement',
-                'event_label': 'sponsor_packages_section'
-              });
-            }
-            pkgObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.3 });
-      pkgObserver.observe(packageSection);
-    }
-  }
-
-});
 </script>
 
 </body>
